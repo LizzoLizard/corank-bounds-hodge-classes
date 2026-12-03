@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the Zenodo preprint when using this work."
+title: "Corank Bounds and Hodge Classes in Bilinear Complete Intersections"
+authors:
+  - family-names: "Shittu"
+    given-names: "Daniel Ayomide"
+    affiliation: "Rowan University"
+version: "1.0.0"
+repository-code: "https://github.com/LizzoLizard/corank-bounds-hodge-classes"
+url: "https://doi.org/10.5281/zenodo.24773888"
+preferred-citation:
+  type: article
+  title: "Corank Bounds and Hodge Classes in Bilinear Complete Intersections"
+  authors:
+    - family-names: "Shittu"
+      given-names: "Daniel Ayomide"
+      affiliation: "Rowan University"
+  year: 2026
+  doi: "10.5281/zenodo.24773888"
+  notes: "Preprint, version 1.0.0"

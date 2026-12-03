@@ -1,0 +1,588 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\DeclareMathOperator{\tr}{tr}
+\title{Corank Bounds and Hodge Classes in Bilinear Complete Intersections}
+\author{Daniel Ayomide Shittu\\[2pt]\small Rowan University}
+\date{\small Preprint \textbullet\ Version 1.0.0}
+\hypersetup{pdftitle={Corank Bounds and Hodge Classes in Bilinear Complete Intersections},
+  pdfauthor={Daniel Ayomide Shittu}}
+\begin{document}
+\maketitle
+\enlargethispage{\baselineskip}
+
+\begin{abstract}
+Let \(X\) be a smooth complete intersection of \(2m\) bilinear equations
+in \(\PP^{2m-1}\times\PP^{2m-1}\). We show that the associated matrix
+pencil has corank at most \(m\) and at most \(\binom{3m-1}{m}\) corank-\(m\)
+directions. The bound follows from the primitive intersection matrix
+of the projective kernel fibers on a second complete intersection.
+In dimension four we give computer-assisted constructions of marked
+families with \(19\) and \(22\) corank-three directions. The very general
+rational middle Hodge ranks of these families are \(22\) and \(25\),
+respectively. The upper bounds use infinitesimal variation of Hodge
+structure and exact modular calculations on the marked incidence scheme.
+\end{abstract}
+
+\section{Introduction}
+
+A tuple of bilinear forms gives two complete intersections, depending
+on which variables are treated as multipliers. In the coefficient
+description, high-corank directions give disjoint projective fibers.
+Their cohomological intersections reduce to one normal bundle
+calculation and the ambient pairing.
+
+Let \(n=2m\ge4\), and let \(A=(A_1,\ldots,A_n)\) be a tuple of \(n\)-by-\(n\)
+complex matrices. Set \(A(c)=\sum_i c_iA_i\) and
+\begin{align*}
+ X_A&=\{([u],[h])\in\PP^{n-1}\times\PP^{n-1}:
+                 u^{\mathsf T}A_i h=0\text{ for all }i\},\\
+ Y_A&=\{([c],[h])\in\PP^{n-1}\times\PP^{n-1}: A(c)h=0\}.
+\end{align*}
+We work with the scheme structures given by these bilinear equations.
+Smoothness of either complete intersection of the expected dimension
+implies the same for the other. Write \(\Hdg^j(V)=H^{2j}(V,\QQ)\cap
+H^{j,j}(V)\).
+
+\begin{theorem}[Corank bound]\label{thm:bound}
+Suppose \(X_A\) is a smooth complete intersection of dimension \(n-2\).
+Every \(A(c)\) has corank at most \(m\). There are finitely many
+corank-\(m\) directions, and their number \(k\) satisfies
+\[
+        k\le B_m=\binom{3m-1}{m}.
+\]
+The projections of the corresponding fiber classes to the orthogonal
+complement of the ambient middle cohomology of \(Y_A\) are independent
+if \(k<B_m\). At equality their only relation is proportional to the sum
+of the classes. The Cayley correspondence transfers these statements to
+\(X_A\).
+\end{theorem}
+
+In particular, \(B_3=56\). We also study the extent to which the marked
+fibers account for the rational Hodge classes in this dimension. A
+marked family below is an irreducible component of the incidence
+space of symmetric pencils with an ordered list of distinct
+corank-three directions, restricted to a suitable smooth open.
+
+\begin{theorem}[Marked fourfolds, computer-assisted]\label{thm:marks}
+For each \(k\in\{19,22\}\), there is a marked family of symmetric pencils
+whose associated fourfolds are smooth and whose very general members
+have
+\[
+          \dim_{\QQ}\Hdg^2(X_A)=\dim_{\QQ}\Hdg^2(Y_A)=3+k.
+\]
+The space is spanned over \(\QQ\) by three ambient classes and the
+\(k\) algebraic classes supplied by the marked planes, transported by
+the Cayley correspondence for \(X_A\). At a very general point the
+pencil has exactly \(k\) corank-three directions.
+\end{theorem}
+
+The proofs of the corank and intersection bounds are independent of
+the computations. For the marked theorem, the calculation has two
+roles. It verifies a smoothness criterion for an entire family, and it
+bounds a graded quotient that controls the infinitesimal period map.
+Sections~\ref{sec:geometry} and~\ref{sec:cayley} give the intersection
+argument. Section~\ref{sec:marked} constructs the characteristic-zero
+families using modular evidence. Section~\ref{sec:periods} identifies the
+graded quotient and explains the Hodge-theoretic implication. The
+appendix specifies the finite checks.
+
+\section{Corank strata and the fiber intersection form}\label{sec:geometry}
+
+Put \(F(c,u,h)=u^{\mathsf T}A(c)h\) and
+\(Z_A=\{F=0\}\subset(\PP^{n-1})^3\).
+A singular point of \(Z_A\) has all three groups of partial derivatives
+zero on affine lifts. Indeed, on the hypersurface, Euler's identity
+ensures that each differential descends to the relevant projective
+tangent space. The vanishing of the \(c\)-derivatives says that
+\(([u],[h])\in X_A\). The other two groups say that \(c\) is a nonzero
+relation among the defining differentials of \(X_A\). Using \(u\) as the
+multiplier gives the same criterion for \(Y_A\). The intersection in
+each case is nonempty by the projective dimension theorem for linear
+sections of a Segre variety. Thus smoothness of \(Z_A\) is equivalent
+to differential independence at every point of either intersection.
+
+\begin{lemma}\label{lem:corank}
+At a direction \([c]\) of corank \(r>0\), let \(K_L\) and \(K_R\) be the
+left and right kernels. The restriction to \(K_L\times K_R\) of the
+pencil variation in \(T_{[c]}\PP^{n-1}\) has rank at least \(2r-1\).
+The locus of exact corank \(r\) has dimension at most \(n-2r\).
+\end{lemma}
+
+\begin{proof}
+Choose an affine projective chart for \(c\). The restriction map is
+independent of the ambiguity of a multiple of \(A(c)\). Let \(W\) be
+the annihilator of its image in \(K_L\otimes K_R\), and let \(s\) be the
+rank of the restriction map. A nonzero decomposable element
+\(u\otimes h\) in \(W\) would give a singular point \(([c],[u],[h])\) of
+\(Z_A\). In \(\PP(K_L\otimes K_R)\) the projective variety of
+decomposable elements has dimension \(2r-2\). The projective dimension
+theorem gives \(s\ge 2r-1\). This inequality also holds if \(W=0\).
+
+In a neighborhood where an \((n-r)\)-minor is invertible, the
+corank-at-least-\(r\) locus is given by the entries of the \(r\)-by-\(r\)
+Schur complement. At \([c]\), its derivative identifies with the
+restriction map. Hence at least \(s\) local equations have independent
+differentials. This bounds the local dimension by \(n-1-s\le n-2r\).
+\end{proof}
+
+Since \(s\le n-1\), Lemma~\ref{lem:corank} gives \(r\le m\), and the
+corank-\(m\) locus is closed and zero-dimensional. If
+\([c_1],\ldots,[c_k]\) are its points, the fibers
+\[
+        P_i=\{[c_i]\}\times\PP(\ker A(c_i))
+\]
+are disjoint copies of \(\PP^{m-1}\) in \(Y_A\). The hyperplane classes
+of the two factors of \(Y_A\) are denoted \(x,y\). Write \(H=y|_{P_i}\).
+
+\begin{lemma}\label{lem:planes}
+If \(b_j=x^{m-1-j}y^j\) for \(0\le j<m\), the intersection data are
+\[
+ [P_i]^2=d_m,\qquad
+ [P_i]\cdot [P_\ell]=0\quad(i\ne\ell),\qquad
+ [P_i]\cdot b_j=\delta_{j,m-1},
+ \qquad d_m=(-1)^{m-1}\binom{2m-2}{m-1}.
+\]
+The Gram matrix of the \(b_j\) is \(G_{ij}=\binom{2m}{1+i+j}\).
+\end{lemma}
+
+\begin{proof}
+The normal bundle of \(P_i\) in the product has summands
+\(\mathcal O^{2m-1}\) from the \(c\)-factor and \(\mathcal O(1)^m\)
+from its linear embedding in the \(h\)-factor. The latter summand maps
+isomorphically to the summand in the equation bundle arising from
+\(\operatorname{im} A(c_i)\). Cancelling it in the normal bundle
+sequence gives
+\[
+  0\longrightarrow N_{P_i/Y_A}\longrightarrow \mathcal O^{2m-1}
+   \longrightarrow\mathcal O(1)^m\longrightarrow0.
+\]
+The last map is surjective by smoothness of \(Y_A\). The top Chern
+class of \((1+H)^{-m}\) gives the self-intersection. Disjointness gives
+the off-diagonal products. The pairings with the \(b_j\) follow from
+\(x|_{P_i}=0\). To compute \(G\), integrate \(b_i b_j(x+y)^{2m}\) in
+the ambient product and take the coefficient of \(x^{2m-1}y^{2m-1}\).
+\end{proof}
+
+The ambient space spanned by \(b_j\) is nondegenerate by hard Lefschetz
+on the product with polarization \(x+y\). Let \(e=e_{m-1}\) be the
+last coordinate vector. The projection of every \([P_i]\) to this
+space has coefficient vector \(G^{-1}e\). In particular, the same
+number \(a=e^{\mathsf T}G^{-1}e\) is subtracted from every entry of the
+fiber Gram matrix. To evaluate \(a\), use
+\[
+ D_r(N,K)=\det_{0\le i,j<r}\binom N{K+i-j}
+         =\prod_{i=0}^{r-1}\frac{(N+i)!\,i!}{(K+i)!\,(N-K+i)!}.
+\]
+For completeness, the product follows by determinant condensation:
+\(D_r(N,K)D_{r-2}(N,K)=D_{r-1}(N,K)^2-
+D_{r-1}(N,K-1)D_{r-1}(N,K+1)\).
+The formula holds for \(r=0,1\) and for the triangular cases
+\(K=0,N\). For \(0<K<N\), the ratio of the second term on the right
+to the first, after substitution, is
+\(K(N-K)/[(K+r-1)(N-K+r-1)]\), which gives the stated product
+by induction. Reversing the columns in \(G\) and in its last
+principal cofactor gives
+\[
+ a=(-1)^{m-1}\frac{D_{m-1}(2m,m-1)}{D_m(2m,m)}
+   =\frac{d_m}{B_m}.
+\]
+Thus the projected classes have Gram matrix \(d_m(I_k-J_k/B_m)\),
+where \(J_k\) has every entry equal to one.
+
+The projected classes are primitive for \(x+y\).
+Indeed, \(H^{2m-4}(Y_A,\QQ)\) is ambient by weak Lefschetz, so
+multiplication by \(x+y\) is zero on these classes by Poincaré duality.
+The Hodge--Riemann bilinear relations give a positive-definite form on
+real primitive classes of type \((m-1,m-1)\) after multiplication
+by \((-1)^{m-1}\). The sign-adjusted Gram matrix has eigenvalue
+\(\binom{2m-2}{m-1}(1-k/B_m)\) on the constant vector and eigenvalue
+\(\binom{2m-2}{m-1}\) on its orthogonal complement. For \(k>0\) this
+gives \(k\le B_m\), independence when \(k<B_m\), and precisely the
+sum relation at equality. The case \(k=0\) is immediate.
+
+\section{The Cayley correspondence}\label{sec:cayley}
+
+Here the variable middle cohomology is the orthogonal complement of
+the ambient middle classes. For \(V=X_A\) or \(Y_A\), let
+\[
+       \PP^{n-1}\times V\xrightarrow{\,j_V\,} Z_A,\qquad
+       \PP^{n-1}\times V\xrightarrow{\,p_V\,} V
+\]
+be the inclusion and the projection in the corresponding description
+of \(Z_A\). Set \(\Phi_V=j_{V*}p_V^*\) and
+\(\Psi_V=p_{V*}j_V^*\). The normal bundle of \(j_V\) restricts on a
+multiplier fiber to the kernel of
+\(\mathcal O^n\longrightarrow\mathcal O(1)\). Its top Chern number is
+\((-1)^{n-1}\). Self-intersection and the projection formula therefore
+give \(\Psi_V\Phi_V=(-1)^{n-1}\mathrm{id}\). The map \(\Phi_V\)
+multiplies the intersection form by \((-1)^{n-1}\).
+
+Pullback and integration over the multiplier factor send ambient
+monomials to ambient classes. Consequently \(\Phi_V\) maps the variable
+middle cohomology into the corresponding variable group of \(Z_A\),
+shifting both Hodge indices by \(n-1\). These variable groups have
+the same dimension. To see this, the projection of \(Z_A\) to the
+product underlying \(V\) is a projective bundle with fiber
+\(\PP^{n-2}\) away from \(V\), and has the whole fiber \(\PP^{n-1}\)
+over \(V\). The Hodge--Deligne polynomial therefore gives the sum
+of the contribution of \(\PP^{n-2}\times(\PP^{n-1})^2\) and
+that of \(V\) shifted by \(n-1\) in both indices. In the middle
+degree of \(Z_A\), the ambient dimension exceeds the first
+contribution by \(m\): the extra monomials are exactly those whose
+multiplier exponent is \(n-1\). This equals the ambient middle
+dimension of \(V\).
+
+The two injections \(\Phi_{X_A}\) and \(\Phi_{Y_A}\) thus have the
+same variable image. The map
+\[
+       (-1)^{n-1}\Psi_{X_A}\Phi_{Y_A}\colon
+       H^{n-2}_{\mathrm{var}}(Y_A,\QQ)
+       \longrightarrow H^{n-2}_{\mathrm{var}}(X_A,\QQ)
+\]
+is a Hodge isometry. Both maps in the composite are induced by
+algebraic correspondences, so it carries algebraic classes to
+algebraic classes. This is the cohomological Cayley trick in the
+form needed here \cite{jiang}. It proves the remaining assertion of
+Theorem~\ref{thm:bound}.
+
+For \(m=3\), the ambient classes on \(Y_A\) are \(x^2,xy,y^2\).
+The projection of a fiber class to their span is
+\((5x^2-6xy+3y^2)/28\). Equivalently, the integral variable classes
+\(\gamma_i=28[P_i]-5x^2+6xy-3y^2\) have Gram matrix
+\(4704I_k-84J_k\). Any \(k\le55\) distinct corank-three directions
+therefore give \(k+3\) independent algebraic classes.
+
+\section{Marked pencils and smooth fibers}\label{sec:marked}
+
+We now let \(n=6\) and take \(A_i\) symmetric. The parameter space of
+ordered tuples \(A\) is affine of dimension \(126\).
+On the marked incidence scheme we keep an ordered list of
+distinct \([c_i]\) at which \(A(c_i)\) has rank three.
+In charts with invertible symmetric \(3\)-by-\(3\) blocks,
+the rank condition at each mark consists of the six entries of a
+symmetric Schur complement. Denote the kernel at the \(i\)-th mark
+by \(K_i\). Varying \([c_i]\) alone differentiates the six
+equations by restricting the pencil to \(\Sym^2(K_i^*)\).
+
+Suppose these restrictions have rank five. Choose a generator of
+their annihilator in \(\Sym^2(K_i)\), and denote its extension to
+\(\Sym^2(\CC^6)\) by \(W_i\). The remaining normal equation on the
+coefficient variations has covector
+\(N_i=c_i\otimes W_i\), where the trace pairing accounts for the
+off-diagonal entries. Thus the kernel of all \(N_i\) is the
+image of the marked tangent space in the coefficient space.
+If the \(N_i\) are independent, the marked equations have
+Jacobian rank \(6k\). The \(5k\) point variables give \(5k\)
+independent columns, and the \(k\) independent covectors give
+rank \(k\) after quotienting by those columns.
+
+\begin{lemma}[A smoothness criterion]\label{lem:smooth}
+On a smooth marked chart with the ranks just described, assume
+that each \(W_i\) has rank three and that the vectors
+\[
+          (c_i\wedge c_j)\otimes(W_i\wedge W_j),\qquad i<j,
+\]
+are independent. Then the corresponding universal bilinear
+intersection is smooth. Its fibers over a nonempty open of the
+chart are smooth complete intersections.
+\end{lemma}
+
+\begin{proof}
+In the flattening with \(c\) on one side and symmetric matrix
+entries on the other, take a rank-one tensor in the conormal span.
+If it is \(\sum_i a_i c_i\otimes W_i\), its \(2\)-by-\(2\) minors are
+the entries of
+\(\sum_{i<j}a_ia_j(c_i\wedge c_j)\otimes(W_i\wedge W_j)\).
+By independence at most one \(a_i\) is nonzero. The only rank-one
+lines in the conormal span are therefore the marked lines.
+
+At a singular point of the total universal intersection, a nonzero
+coefficient vector \(c\) giving a relation among the six differentials
+would have to annihilate their derivatives in the marked parameter
+directions. This means
+\[
+        c\otimes\frac{u h^{\mathsf T}+h u^{\mathsf T}}2
+             \in \operatorname{span}\{N_i\}.
+\]
+The symmetric matrix factor is nonzero and has rank at most two.
+On a marked line it would have rank three, a contradiction.
+Thus the six total differentials are independent. The projection
+to the marked chart is proper and every fiber is nonempty by
+the Segre dimension argument. Generic smoothness in characteristic
+zero gives an open of smooth fibers of the expected dimension.
+\end{proof}
+
+\begin{proposition}[Marked incidence data over \(\FF_{101}\)]\label{prop:data}
+For each \(k\in\{19,22\}\), there is a symmetric tuple together with
+\(k\) distinct marked points over \(\FF_{101}\) with the following
+properties. Every marked matrix has rank three, the restrictions
+to every marked kernel have rank five, the normal covectors have
+rank \(k\), and the cross-product vectors of Lemma~\ref{lem:smooth}
+have rank \(\binom{k}{2}\). There is a marked tangent on which
+every normal determinant initially zero has nonzero derivative.
+\end{proposition}
+
+The exact data and checks for the proposition are specified in
+Appendix~\ref{app:checks}. The modular pencil is a point of the
+marked incidence scheme. The characteristic-zero family comes
+from a deformation of that point, as follows.
+
+Work over \(\mathbb Z_{(101)}\) in the affine charts just described.
+The full Jacobian rank \(6k\) at the marked point gives a smooth
+neighborhood over this base. After shrinking, use the same pivots
+to form the kernel bases and the normalized normal covectors
+regularly on the chart. Restrict to the special fiber.
+Smoothness extends the marked tangent to a formal arc over
+\(\FF_{101}[[t]]\). Every determinant in Proposition~\ref{prop:data}
+has a nonzero constant or linear term on this arc. The chosen
+cross-product minor has nonzero constant term. They are therefore
+all nonzero on a nonempty open of the special fiber. The smooth
+morphism from this open of the total chart to
+\(\operatorname{Spec}\mathbb Z_{(101)}\) has open image. Its image
+contains the closed point and hence the generic point. Equivalently,
+one can restrict to the unique local component through the
+smooth modular point and use flatness on that component.
+This gives a characteristic-zero open with the conditions of
+Lemma~\ref{lem:smooth}. The rank conditions in
+Section~\ref{sec:periods} will be imposed on the same open before
+selecting an irreducible complex component.
+
+\section{The infinitesimal Hodge bound}\label{sec:periods}
+
+Let \(S\) be the polynomial ring in \(c,u,h\), with these groups of
+variables giving the three gradings. Denote by \(S_\Delta\) its
+diagonal graded ring, with degree \(j\) part \(S_{(j,j,j)}\).
+For \(F(c,u,h)=u^{\mathsf T}A(c)h\), put
+\[
+        R_j=(S/(\partial F))_{(j,j,j)}.
+\]
+For a smooth fourfold the toric Cayley residue comparison
+\cite[Theorem 3.6]{mavlyutov} gives
+\(R_j\simeq H^{4-j,j}_{\mathrm{var}}(X_A)\).
+In that theorem the base has dimension \(10\), the number of
+equations is six, and the degree on the triple product is
+\((1,1,1)\). The anticanonical degree is \((6,6,6)\), so the
+Jacobian piece of the theorem at \(p=10-j\) has degree
+\((j,j,j)\). There is no exceptional value of \(p\) in this
+application.
+
+Let \(T\subset R_1\) be the image of the marked tangent directions
+under their deformation polynomials. The infinitesimal variation
+from \(H^{3,1}_{\mathrm{var}}\) to \(H^{2,2}_{\mathrm{var}}\) is
+multiplication by \(T\) under the residue comparison. In the
+Cayley complement the residue representatives in degree \(j\)
+have the form \(P\Omega/F^{j+6}\), with \(P\) of degree
+\((j,j,j)\). Differentiation in the direction \(\dot F\) contributes
+\(-(j+6)P\dot F\Omega/F^{j+7}\).
+Terms from differentiating \(P\) stay in the original filtration.
+Passing to the associated graded gives the multiplication map
+up to a nonzero scalar. The complement comparison and the
+Cayley correspondence used here are relative over the smooth
+base, so the identification is compatible with the
+Gauss--Manin connection.
+
+\begin{lemma}[Very general rank bound]\label{lem:period}
+If \(\dim_{\CC} R_2/(T R_1)\le k\) on a nonempty open of a smooth
+irreducible marked family, then the very general variable
+rational Hodge rank is at most \(k\).
+\end{lemma}
+
+\begin{proof}
+On a simply connected neighborhood, a persistent rational
+variable Hodge class extends to a flat section of type \((2,2)\).
+It pairs to zero with local sections of \(F^3\). Differentiating
+the pairing shows that the class annihilates the image of
+\(T R_1\) in the variable \((2,2)\) space. The intersection form
+on this space is nondegenerate, so the complex dimension of the
+annihilator is \(\dim_\CC R_2/(T R_1)\).
+Rationally independent flat rational classes are also linearly
+independent over \(\CC\) in the complexified rational local system.
+The Hodge locus theorem \cite{cdk} allows the rational classes on
+a very general fiber to be taken from locally persistent classes,
+after excluding a countable union of proper closed algebraic
+subsets of the base. This gives the bound.
+\end{proof}
+
+\subsection{A presentation of the quotient}
+
+The degree-one piece of the Jacobian ideal in \(S_\Delta\) is
+spanned by the \(108\) coordinate-change vectors, obtained by
+multiplying each partial derivative by a variable from its own
+group. In diagonal degree two, each monomial multiplier of a
+partial derivative is a degree-one coordinate multiplier times a
+diagonal monomial of degree one. Thus the degree-two quotient of
+interest is obtained by first imposing the linear equations for
+the coordinate changes and the marked tangent in degree one,
+then imposing the quadratic Segre relations.
+
+The transpose \(u\leftrightarrow h\) splits the \(216\)-dimensional
+coefficient space into a symmetric part of dimension \(126\) and
+an alternating part of dimension \(90\). In the symmetric part the
+dual quotient has basis the \(k\) marked normal covectors. The
+symmetric coordinate changes lie in the marked tangent, as they
+come from changes of coefficients, or from simultaneous changes
+of basis in \(u,h\), with the marked points allowed to move.
+The alternating coordinate changes have rank at most \(35\):
+they arise from opposite changes of basis in the two input
+groups, with the scalar matrix acting trivially. The modular
+rank is \(35\), so the alternating dual quotient has dimension
+\(55\) on the open of the chosen pivot minor. That minor also
+allows a basis of this quotient and its first derivative to be
+computed over the same chart. The projection from the space of
+trilinear monomials to the quotient thus has \(k+55\) coordinates.
+
+In degree two there are \(\binom{217}{2}=23436\) unordered
+products of trilinear monomials and \(21^3=9261\) distinct
+images. Grouping by image and subtracting one representative
+from the others presents the \(14175\) quadratic Segre
+relations. Project these relations to the symmetric square of
+the degree-one quotient. The even transpose sector has
+\(\binom{k+1}{2}+\binom{56}{2}\) columns and the odd sector has
+\(55k\) columns.
+
+\begin{proposition}[Ranks of projected relations]\label{prop:ivhs}
+At the points of Proposition~\ref{prop:data}, the relation
+matrices over \(\FF_{101}\) have the following sizes and ranks.
+The last column is the rank of the first-order odd residual
+on the marked tangent.
+\[
+\begin{array}{@{}r r r r r r@{}}
+\toprule
+k & \text{Even columns} & \text{Even rank} & \text{Odd columns}
+  & \text{Odd rank} & \text{Odd residual rank}\\
+\midrule
+19 & 1730 & 1711 & 1045 & 1034 & 11\\
+22 & 1793 & 1771 & 1210 & 1188 & 22\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+
+Here a first-order residual refers to the induced map
+\(\ker M(0)\to\operatorname{coker}M(0)\) for the derivative of
+the relation matrix \(M(t)\) along the arc. If \(M(0)\) has rank
+\(r\), a pivot block is invertible over \(\FF_{101}[[t]]\).
+Eliminate that block. The remaining block is zero at \(t=0\),
+and its coefficient of \(t\) represents the induced map.
+A nonzero \(s\)-minor of the coefficient of \(t\) gives a nonzero
+minor of the remaining block over \(\FF_{101}((t))\).
+It follows that the odd matrix has full column rank on the
+generic point of the arc. In the even sector the constant rank
+already leaves at most \(k\) quotient coordinates.
+
+The minors used in this rank argument are regular on the same
+chart as the smoothness conditions. The formal arc meets all
+the required opens at once, since their respective minors are
+nonzero over the same Laurent series field. Hence the lifting
+argument of Section~\ref{sec:marked} gives a nonempty
+characteristic-zero open with the rank bounds and with the
+conditions of Lemma~\ref{lem:smooth}. After base change to
+\(\CC\), restrict to an irreducible component and to its
+nonempty smooth-fiber open. Lemma~\ref{lem:period} gives at
+most \(k\) variable classes at a very general point. The
+\(k\) marked planes give at least \(k\), by
+Theorem~\ref{thm:bound}, and the ambient rank is three.
+If there were an additional corank-three direction on such a
+fiber, then the \(k+1\) corresponding plane classes would be
+independent since \(k+1<56\). This would contradict the
+upper bound. Theorem~\ref{thm:marks} follows.
+
+\section{Discussion}
+
+The uniform bound uses smoothness, the geometry of the left and
+right kernels, and the intersection form. It applies to
+nonsymmetric pencils. Its equality case specifies a relation
+among fiber classes and leaves the realizability of equality
+open. The construction of the marked fourfolds uses symmetric
+pencils, a rank-one exclusion for their marked conormals, and a
+finite period calculation. For the \(22\)-mark family the
+directions are dependent in the coefficient space, so the
+marked conditions are imposed on one joint incidence scheme.
+
+The Hodge ranks in Theorem~\ref{thm:marks} are assertions about
+very general members of two specific marked families. Special
+fibers can carry further rational Hodge classes. The modular
+witnesses supply a deformation and rank certificate, and the
+argument places the smooth complex families on open subsets
+obtained from these certificates.
+
+\appendix
+\section{Finite checks for the marked families}\label{app:checks}
+
+The accompanying repository contains the two witnesses as arrays
+\(A,C,K\) and normal data over \(\FF_{101}\). Here \(C\) gives
+projective representatives of the marks and each column basis
+\(K_i\) spans the kernel at that mark. All the finite propositions
+are expressed in terms of these arrays. The following identifies
+the inputs, the checks, and their geometric use.
+
+\begin{itemize}
+\item \textbf{Marked incidence.} Compute each marked rank, the
+kernel restrictions of the six coefficient matrices, and the
+normal covectors \(c_i\otimes W_i\).
+Compute the rank of the columns
+\((c_i\wedge c_j)\otimes(W_i\wedge W_j)\).
+There are \(171\) and \(231\) columns in the two cases, and
+both sets are independent.
+\item \textbf{Tangent.} Differentiate the equations
+\(A(c_i)K_i=0\) and the annihilator equations for the kernel
+restrictions. Work in projective charts for \(c_i\) and in a
+fixed normalization for the normal generator. One obtains
+\(11\) initially singular normals for \(k=19\) and \(22\) for
+\(k=22\), with nonzero determinant derivative in every case.
+The chosen tangent is stored with the witnesses.
+\item \textbf{Period relations.} Generate the coordinate-change
+rows and the complete set of \(14175\) quadratic relations by
+grouping identical monomial products. Project the relations to the
+computed degree-one quotient and split by transpose. Check the
+kernel equations against every relation and regenerate the ranks.
+\item \textbf{First-order lift.} Differentiate the projected odd
+relation matrix, including the moving basis of the degree-one
+quotient. Eliminate an invertible pivot block and compute the
+rank of the residual on the old kernel. The archived inverse
+minors give independent arithmetic checks on the residual ranks.
+\end{itemize}
+
+The reproducibility instructions in the repository list the
+programs and the commands for the full replay. These are exact
+finite linear-algebra checks. The Hodge and characteristic-zero
+arguments are given in the text. This is a research draft for
+specialist review, including review of the relative residue
+comparison and its use with the marked deformation.
+
+\paragraph{AI disclosure.} The project used ChatGPT (web, OpenAI), Gemini Neon (Google),
+and OpenAI Codex. Codex helped organize the author's
+research notes into this manuscript, check citations, and replay
+the computations.
+
+\begin{thebibliography}{9}
+\bibitem{cdk}
+E.~Cattani, P.~Deligne, and A.~Kaplan,
+\emph{On the locus of Hodge classes},
+J. Amer. Math. Soc. \textbf{8} (1995), 483--506.
+\href{https://doi.org/10.1090/S0894-0347-1995-1273413-2}{doi:10.1090/S0894-0347-1995-1273413-2}.
+
+\bibitem{jiang}
+Q.~Jiang, \emph{On the Chow theory of projectivizations},
+\href{https://arxiv.org/abs/1910.06730}{arXiv:1910.06730}.
+
+\bibitem{mavlyutov}
+A.~R. Mavlyutov, \emph{Cohomology of complete intersections in
+toric varieties}, Pacific J. Math. \textbf{191} (1999), 133--144.
+\href{https://msp.org/pjm/1999/191-1/pjm-v191-n1-p08-p.pdf}{Journal version}.
+\end{thebibliography}
+\end{document}

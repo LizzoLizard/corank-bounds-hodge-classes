@@ -1,0 +1,26 @@
+{
+  "title": "Corank Bounds and Hodge Classes in Bilinear Complete Intersections",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For a smooth complete intersection of 2m bilinear equations in the product of two projective spaces of dimension 2m−1, the associated matrix pencil has corank at most m and at most binom(3m−1,m) directions of corank m. The proof uses the primitive intersection matrix of the projective kernel fibers. It applies to symmetric and nonsymmetric matrix pencils.</p><p>For symmetric six-by-six pencils the preprint gives computer-assisted constructions of marked fourfold families with 19 and 22 corank-three directions and very general rational middle Hodge ranks 22 and 25, respectively. The archive includes the LaTeX source, exact modular witnesses, and Python replay. The marked deformation and relative residue arguments are presented for specialist review.</p><p>AI assistance is disclosed in the manuscript. Tools used in the project include ChatGPT (web, OpenAI), Gemini Neon (Google), and OpenAI Codex.</p>",
+  "creators": [
+    {"name": "Shittu, Daniel Ayomide", "affiliation": "Rowan University"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "bilinear complete intersections",
+    "matrix pencils",
+    "determinantal varieties",
+    "Calabi–Yau fourfolds",
+    "Hodge classes",
+    "infinitesimal variation of Hodge structure"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/LizzoLizard/corank-bounds-hodge-classes",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "version": "v1.0.0"
+}
